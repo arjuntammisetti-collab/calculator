@@ -1,0 +1,175 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d0f;
+  --surface: #141418;
+  --panel: #1a1a20;
+  --border: #2a2a35;
+  --accent: #00e5ff;
+  --accent2: #ff3cac;
+  --text: #e8e8f0;
+  --muted: #555568;
+  --btn-bg: #1e1e26;
+  --btn-hover: #252530;
+  --btn-active: #2e2e3c;
+  --equals-bg: #00e5ff;
+  --equals-text: #0d0d0f;
+  --op-color: #ff3cac;
+  --shadow: 0 0 30px rgba(0,229,255,0.08);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: 'Share Tech Mono', monospace;
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(0,229,255,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,60,172,0.04) 0%, transparent 50%);
+}
+
+.calculator {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  width: 320px;
+  box-shadow: var(--shadow), 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.display {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px 14px;
+  margin-bottom: 20px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+
+.display::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,229,255,0.015) 2px,
+    rgba(0,229,255,0.015) 4px
+  );
+  pointer-events: none;
+}
+
+.display-expr {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 18px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.display-main {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.1;
+  margin-top: 4px;
+  text-shadow: 0 0 20px rgba(0,229,255,0.3);
+  transition: color 0.15s;
+}
+
+.display-main.flash { color: var(--accent); }
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px;
+  height: 58px;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+button:hover { background: var(--btn-hover); border-color: #3a3a4a; }
+button:active { background: var(--btn-active); transform: scale(0.95); }
+
+button.op {
+  color: var(--op-color);
+  border-color: rgba(255,60,172,0.2);
+}
+button.op:hover {
+  background: rgba(255,60,172,0.08);
+  border-color: rgba(255,60,172,0.4);
+  box-shadow: 0 0 12px rgba(255,60,172,0.15);
+}
+
+button.fn {
+  color: var(--accent);
+  border-color: rgba(0,229,255,0.15);
+  font-size: 13px;
+}
+button.fn:hover {
+  background: rgba(0,229,255,0.06);
+  border-color: rgba(0,229,255,0.35);
+  box-shadow: 0 0 12px rgba(0,229,255,0.12);
+}
+
+button.zero { grid-column: span 2; }
+
+button.equals {
+  background: var(--equals-bg);
+  color: var(--equals-text);
+  border-color: var(--equals-bg);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(0,229,255,0.3);
+}
+button.equals:hover {
+  background: #33ebff;
+  box-shadow: 0 0 28px rgba(0,229,255,0.5);
+}
+button.equals:active { transform: scale(0.95); }

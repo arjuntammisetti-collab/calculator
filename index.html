@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="calculator">
+  <div class="brand">CALCX — 01</div>
+  <div class="display">
+    <div class="display-expr" id="expr"></div>
+    <div class="display-main" id="main">0</div>
+  </div>
+  <div class="buttons">
+    <button class="fn" onclick="clearAll()">AC</button>
+    <button class="fn" onclick="toggleSign()">+/−</button>
+    <button class="fn" onclick="percentage()">%</button>
+    <button class="op" onclick="inputOp('/')">÷</button>
+
+    <button onclick="inputNum('7')">7</button>
+    <button onclick="inputNum('8')">8</button>
+    <button onclick="inputNum('9')">9</button>
+    <button class="op" onclick="inputOp('*')">×</button>
+
+    <button onclick="inputNum('4')">4</button>
+    <button onclick="inputNum('5')">5</button>
+    <button onclick="inputNum('6')">6</button>
+    <button class="op" onclick="inputOp('-')">−</button>
+
+    <button onclick="inputNum('1')">1</button>
+    <button onclick="inputNum('2')">2</button>
+    <button onclick="inputNum('3')">3</button>
+    <button class="op" onclick="inputOp('+')">+</button>
+
+    <button class="zero" onclick="inputNum('0')">0</button>
+    <button onclick="inputDot()">.</button>
+    <button class="equals" onclick="calculate()">=</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
